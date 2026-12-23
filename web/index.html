@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HypeCut</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>HypeCut</h1>
+    <label>Recording <select id="recording"></select></label>
+    <div class="tools">
+      <label>Clips to find <input id="count" type="number" min="1" max="50" value="6"></label>
+      <label id="speech-label"><input id="speech" type="checkbox"> Write down speech</label>
+      <button type="button" id="find" class="primary">Find moments</button>
+    </div>
+  </header>
+  <div id="job" hidden>
+    <span id="job-text" role="status"></span>
+    <progress id="job-bar" max="1"></progress>
+    <button type="button" id="job-cancel">Cancel</button>
+  </div>
+  <p id="notice" role="status" hidden></p>
+  <main>
+    <section aria-label="Video">
+      <div class="stage">
+        <video id="video" controls preload="metadata"></video>
+        <div id="pick" hidden><div id="box" hidden></div></div>
+      </div>
+      <figure class="graph">
+        <figcaption id="caption">Press "Find moments" to see where the action is.</figcaption>
+        <div class="plot">
+          <canvas id="graph" role="img" aria-label="Excitement over time. The moments are listed in the Moments table."></canvas>
+          <div id="tip" hidden></div>
+        </div>
+      </figure>
+      <form id="clip">
+        <div class="row">
+          <label>Start <input id="start" size="8" autocomplete="off" required></label>
+          <button type="button" id="set-start">Use current time</button>
+          <label>End <input id="end" size="8" autocomplete="off" required></label>
+          <button type="button" id="set-end">Use current time</button>
+        </div>
+        <div class="row">
+          <label class="grow">Headline <input id="headline" maxlength="120" autocomplete="off" placeholder="Leave empty for none"></label>
+          <label class="grow">File name <input id="name" maxlength="60" autocomplete="off"></label>
+        </div>
+        <div class="row">
+          <label>Layout
+            <select id="layout">
+              <option value="blur">Whole picture over blur</option>
+              <option value="crop">Fill the screen</option>
+              <option value="split">Facecam on top</option>
+            </select>
+          </label>
+          <button type="button" id="draw" hidden>Draw facecam box</button>
+          <label id="captions-label"><input id="captions" type="checkbox"> Captions</label>
+          <button type="submit" id="export" class="primary">Export clip</button>
+        </div>
+      </form>
+    </section>
+    <section class="chat" aria-label="Chat">
+      <h2>Chat</h2>
+      <ol id="chat"></ol>
+    </section>
+    <section aria-label="Moments">
+      <h2>Moments</h2>
+      <table>
+        <thead><tr><th>Time</th><th>Score</th><th>Found by</th><th>What happened</th></tr></thead>
+        <tbody id="moments"></tbody>
+      </table>
+    </section>
+    <section aria-label="Exported clips">
+      <h2>Clips</h2>
+      <ul id="clips"></ul>
+    </section>
+  </main>
+</body>
+</html>

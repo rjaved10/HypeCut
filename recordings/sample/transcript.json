@@ -1,0 +1,254 @@
+[
+ {
+  "start": 12,
+  "end": 15.1,
+  "text": "Okay, so the plan for today is pretty simple.",
+  "words": [
+   {
+    "start": 12.0,
+    "end": 12.3,
+    "word": "Okay,"
+   },
+   {
+    "start": 12.35,
+    "end": 12.65,
+    "word": "so"
+   },
+   {
+    "start": 12.7,
+    "end": 13.0,
+    "word": "the"
+   },
+   {
+    "start": 13.05,
+    "end": 13.35,
+    "word": "plan"
+   },
+   {
+    "start": 13.4,
+    "end": 13.7,
+    "word": "for"
+   },
+   {
+    "start": 13.75,
+    "end": 14.05,
+    "word": "today"
+   },
+   {
+    "start": 14.1,
+    "end": 14.4,
+    "word": "is"
+   },
+   {
+    "start": 14.45,
+    "end": 14.75,
+    "word": "pretty"
+   },
+   {
+    "start": 14.8,
+    "end": 15.1,
+    "word": "simple."
+   }
+  ]
+ },
+ {
+  "start": 42,
+  "end": 43.7,
+  "text": "No way! That actually worked!",
+  "words": [
+   {
+    "start": 42.0,
+    "end": 42.3,
+    "word": "No"
+   },
+   {
+    "start": 42.35,
+    "end": 42.65,
+    "word": "way!"
+   },
+   {
+    "start": 42.7,
+    "end": 43.0,
+    "word": "That"
+   },
+   {
+    "start": 43.05,
+    "end": 43.35,
+    "word": "actually"
+   },
+   {
+    "start": 43.4,
+    "end": 43.7,
+    "word": "worked!"
+   }
+  ]
+ },
+ {
+  "start": 70,
+  "end": 72.4,
+  "text": "I think this part goes over here.",
+  "words": [
+   {
+    "start": 70.0,
+    "end": 70.3,
+    "word": "I"
+   },
+   {
+    "start": 70.35,
+    "end": 70.65,
+    "word": "think"
+   },
+   {
+    "start": 70.7,
+    "end": 71.0,
+    "word": "this"
+   },
+   {
+    "start": 71.05,
+    "end": 71.35,
+    "word": "part"
+   },
+   {
+    "start": 71.4,
+    "end": 71.7,
+    "word": "goes"
+   },
+   {
+    "start": 71.75,
+    "end": 72.05,
+    "word": "over"
+   },
+   {
+    "start": 72.1,
+    "end": 72.4,
+    "word": "here."
+   }
+  ]
+ },
+ {
+  "start": 97,
+  "end": 99.75,
+  "text": "Wait, what the, why is it upside down?",
+  "words": [
+   {
+    "start": 97.0,
+    "end": 97.3,
+    "word": "Wait,"
+   },
+   {
+    "start": 97.35,
+    "end": 97.65,
+    "word": "what"
+   },
+   {
+    "start": 97.7,
+    "end": 98.0,
+    "word": "the,"
+   },
+   {
+    "start": 98.05,
+    "end": 98.35,
+    "word": "why"
+   },
+   {
+    "start": 98.4,
+    "end": 98.7,
+    "word": "is"
+   },
+   {
+    "start": 98.75,
+    "end": 99.05,
+    "word": "it"
+   },
+   {
+    "start": 99.1,
+    "end": 99.4,
+    "word": "upside"
+   },
+   {
+    "start": 99.45,
+    "end": 99.75,
+    "word": "down?"
+   }
+  ]
+ },
+ {
+  "start": 125,
+  "end": 127.75,
+  "text": "Give me a second to line this up.",
+  "words": [
+   {
+    "start": 125.0,
+    "end": 125.3,
+    "word": "Give"
+   },
+   {
+    "start": 125.35,
+    "end": 125.65,
+    "word": "me"
+   },
+   {
+    "start": 125.7,
+    "end": 126.0,
+    "word": "a"
+   },
+   {
+    "start": 126.05,
+    "end": 126.35,
+    "word": "second"
+   },
+   {
+    "start": 126.4,
+    "end": 126.7,
+    "word": "to"
+   },
+   {
+    "start": 126.75,
+    "end": 127.05,
+    "word": "line"
+   },
+   {
+    "start": 127.1,
+    "end": 127.4,
+    "word": "this"
+   },
+   {
+    "start": 127.45,
+    "end": 127.75,
+    "word": "up."
+   }
+  ]
+ },
+ {
+  "start": 147,
+  "end": 148.7,
+  "text": "Let's go! We finally won!",
+  "words": [
+   {
+    "start": 147.0,
+    "end": 147.3,
+    "word": "Let's"
+   },
+   {
+    "start": 147.35,
+    "end": 147.65,
+    "word": "go!"
+   },
+   {
+    "start": 147.7,
+    "end": 148.0,
+    "word": "We"
+   },
+   {
+    "start": 148.05,
+    "end": 148.35,
+    "word": "finally"
+   },
+   {
+    "start": 148.4,
+    "end": 148.7,
+    "word": "won!"
+   }
+  ]
+ }
+]

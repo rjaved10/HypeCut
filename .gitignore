@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+clips/
+# Your own recordings stay on your machine. Only the generated sample is committed.
+recordings/*
+!recordings/sample/
+.env*
