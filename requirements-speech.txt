@@ -1,2 +1,0 @@
-# Only needed to transcribe speech for captions.
-faster-whisper>=1.0

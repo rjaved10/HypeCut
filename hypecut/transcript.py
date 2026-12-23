@@ -1,63 +1,48 @@
-"""Speech to text. Optional: everything else works without it."""
-import importlib.util
+"""What was said and when, read from a subtitle file next to the video."""
 import json
-import os
-import sys
+import re
 from pathlib import Path
 
-from .media import check_cancel, probe, samples
+_TIMES = re.compile(r"((?:\d+:)?\d{1,2}:\d{2}[,.]\d{1,3})\s*-->\s*((?:\d+:)?\d{1,2}:\d{2}[,.]\d{1,3})")
 
 
-def available():
-    return importlib.util.find_spec("faster_whisper") is not None
+def load(folder):
+    """Segments from transcript.json (which has a time for every word) or captions.srt."""
+    folder = Path(folder)
+    if (folder / "transcript.json").exists():
+        return json.loads((folder / "transcript.json").read_text(encoding="utf-8"))
+    if (folder / "captions.srt").exists():
+        return parse_srt((folder / "captions.srt").read_text(encoding="utf-8-sig", errors="replace"))
+    return []
 
 
-def load(path):
-    path = Path(path)
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+def parse_srt(source):
+    segments = []
+    for block in re.split(r"\n\s*\n", source.replace("\r\n", "\n")):
+        lines = block.strip().split("\n")
+        at = next((i for i, line in enumerate(lines) if _TIMES.search(line)), None)
+        if at is None:
+            continue
+        start, end = (_seconds(t) for t in _TIMES.search(lines[at]).groups())
+        text = " ".join(re.sub(r"<[^>]*>", "", " ".join(lines[at + 1:])).split())
+        if text and end > start:
+            segments.append({"start": start, "end": end, "text": text, "words": _spread(text, start, end)})
+    return sorted(segments, key=lambda s: s["start"])
 
 
-def save(path, segments):
-    path = Path(path)
-    partial = path.with_suffix(".part")
-    partial.write_text(json.dumps(segments, ensure_ascii=False), encoding="utf-8")
-    partial.replace(path)
+def _seconds(text):
+    total = 0.0
+    for part in text.replace(",", ".").split(":"):
+        total = total * 60 + float(part)
+    return total
 
 
-def _find_cuda():
-    """Lets the speech library find NVIDIA's files when they came from pip."""
-    if os.name != "nt":
-        return
-    for folder in (Path(sys.prefix) / "Lib" / "site-packages" / "nvidia").glob("*/bin"):
-        os.add_dll_directory(str(folder))
-        os.environ["PATH"] = str(folder) + os.pathsep + os.environ.get("PATH", "")
-
-
-def transcribe(video, duration, progress, cancel, model_size="small"):
-    if not probe(video)["audio"]:
-        return []
-    _find_cuda()
-    from faster_whisper import WhisperModel
-
-    # Handing over plain sound avoids the library's own file reader, which breaks
-    # with some versions of PyAV.
-    sound = samples(video, cancel)
-    problem = None
-    for device, kind in (("cuda", "float16"), ("cpu", "int8")):
-        try:
-            progress(0, "Loading the speech model (the first time downloads it)")
-            model = WhisperModel(model_size, device=device, compute_type=kind)
-            found, _ = model.transcribe(sound, word_timestamps=True, vad_filter=True)
-            segments = []
-            for s in found:
-                check_cancel(cancel)
-                segments.append({
-                    "start": round(s.start, 2), "end": round(s.end, 2), "text": s.text.strip(),
-                    "words": [{"start": round(w.start, 2), "end": round(w.end, 2), "word": w.word.strip()}
-                              for w in s.words or []],
-                })
-                progress(min(1, s.end / duration), "Writing down the speech")
-            return segments
-        except (RuntimeError, OSError, ValueError) as error:
-            problem = error  # usually no usable GPU, so try the processor
-    raise RuntimeError(f"Couldn't transcribe: {problem}")
+def _spread(text, start, end):
+    """Subtitle files only time whole lines, so longer words get a bigger share of the line."""
+    words = text.split()
+    sizes = [len(w) + 1 for w in words]
+    step, t, out = (end - start) / sum(sizes), start, []
+    for word, size in zip(words, sizes):
+        out.append({"start": round(t, 3), "end": round(t + size * step, 3), "word": word})
+        t += size * step
+    return out

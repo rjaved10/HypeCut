@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from hypecut import captions, chat, export, headline, layouts, moments
+from hypecut import captions, chat, export, headline, layouts, moments, transcript
 from scripts.make_sample import DURATION, EVENTS, fake_chat, sample_chat, sample_transcript
 
 
@@ -113,6 +113,16 @@ class Captions(unittest.TestCase):
         lines = captions.lines(sample_transcript(), 42, 43)
         self.assertEqual(lines[0][2], "NO WAY!")
         self.assertLessEqual(lines[-1][1], 1)
+
+    def test_subtitle_files_are_read(self):
+        segments = transcript.parse_srt(
+            "1\r\n00:00:01,500 --> 00:00:03,500\r\n<i>No way!</i>\r\nIt worked\r\n\r\nrubbish\r\n\r\n"
+            "2\r\n01:00:00,000 --> 01:00:02,000\r\nLater\r\n")
+        self.assertEqual([(s["start"], s["end"], s["text"]) for s in segments],
+                         [(1.5, 3.5, "No way! It worked"), (3600, 3602, "Later")])
+        words = segments[0]["words"]
+        self.assertEqual((len(words), words[0]["start"], words[-1]["end"]), (4, 1.5, 3.5))
+        self.assertEqual(transcript.parse_srt(""), [])
 
     def test_formatting_codes_are_removed(self):
         self.assertEqual(captions.clean(r"{\b1}hi\N there"), "b1hiN there")

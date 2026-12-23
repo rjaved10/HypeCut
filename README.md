@@ -2,7 +2,7 @@
 
 Turns a long recording into short vertical clips. It finds the exciting parts from sound, speech and chat, then you trim them, pick a layout and export.
 
-It runs in your browser and nothing is uploaded anywhere.
+It runs in your browser, works offline, and uses no AI models.
 
 ## Run it
 
@@ -15,8 +15,6 @@ python -m hypecut
 
 Then open http://localhost:4180. A generated sample recording is included, with a made-up chat and transcript.
 
-To write down speech for captions, also run `pip install -r requirements-speech.txt`. The first use downloads a speech model.
-
 Run the tests with `python -m unittest`. Rebuild the sample with `python scripts/make_sample.py`.
 
 ## Add a recording
@@ -25,6 +23,7 @@ Make a folder in `recordings/` whose name only uses letters, numbers, `-` and `_
 
 - One video: `.webm`, `.mp4`, `.m4v` or `.mov`
 - Optionally the chat, as `chat.jsonl` or `chat.txt`, with times counted from the start of the video
+- Optionally the subtitles, as `captions.srt`, for captions and for finding moments from what was said
 - Optionally `recording.json`, like `{"title": "Friday"}`
 
 A chat line can look like either of these:
@@ -41,7 +40,7 @@ Only use recordings you own or have permission to use. Git ignores everything in
 Every half second gets a score, which is three scores added together:
 
 - **Sound:** louder than usual for this recording, or suddenly louder than the last ten seconds
-- **Speech:** excited words and exclamation marks
+- **Speech:** excited words and exclamation marks in the subtitles
 - **Chat:** many more messages than in the five minutes on either side, moved back a few seconds because chat reacts late
 
 The highest points become clips. Edges move out to whole sentences, and sponsor reads are skipped. The settings are at the top of `hypecut/moments.py`.
@@ -50,7 +49,7 @@ The highest points become clips. Edges move out to whole sentences, and sponsor 
 
 - You draw the facecam box yourself, and it stays put for the whole clip
 - No preview of the finished layout before exporting
-- Captions have one style and can't be corrected in the app
+- Captions have one style, can't be corrected in the app, and guess each word's timing from its line
 - Found moments are forgotten when the page is reloaded
 - Waiting exports are lost if the app is closed
 - Headlines only support Latin letters, with no emoji

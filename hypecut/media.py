@@ -98,13 +98,3 @@ def loudness(path, hop, cancel=None):
             errors.seek(0)
             raise MediaError(f"ffmpeg failed: {errors.read().decode('utf-8', 'replace')[-1500:].strip()}")
     return np.concatenate(levels) if levels else np.zeros(0)
-
-
-def samples(path, cancel=None):
-    """The whole soundtrack as one array, which is what the speech model wants.
-    Goes through a file on disk, so long recordings aren't held in memory twice."""
-    with tempfile.TemporaryDirectory() as folder:
-        raw = Path(folder) / "sound.raw"
-        run(["ffmpeg", "-v", "error", "-i", str(Path(path).resolve()), "-vn", "-ac", "1", "-ar", str(SAMPLE_RATE),
-             "-f", "s16le", str(raw)], cancel)
-        return np.fromfile(raw, dtype=np.int16).astype(np.float32) / 32768

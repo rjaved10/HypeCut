@@ -59,7 +59,6 @@ async function open(id) {
   video.src = `/api/recordings/${id}/video`;
   $('clip').reset();
   layoutChanged();
-  $('speech-label').hidden = !recording.canTranscribe || recording.hasTranscript;
   showAnalysis(null);
   setCaptions(recording.hasTranscript);
   update();
@@ -69,7 +68,7 @@ async function open(id) {
 function setCaptions(possible) {
   $('captions').disabled = !possible;
   $('captions').checked = possible;
-  $('captions-label').title = possible ? '' : 'Captions need the speech written down first.';
+  $('captions-label').title = possible ? '' : 'Captions need a captions.srt file next to the video.';
 }
 
 // ---- Slow work ----
@@ -103,14 +102,8 @@ async function findMoments() {
   notice('');
   const result = await runJob(`/api/recordings/${id}/analyse`, {
     clips: Number($('count').value),
-    transcribe: $('speech').checked && !$('speech-label').hidden,
   });
   if (!result || recording.id !== id) return;
-  if (result.hasTranscript && !recording.hasTranscript) {
-    recording.hasTranscript = true;
-    $('speech-label').hidden = true;
-    setCaptions(true);
-  }
   showAnalysis(result);
 }
 

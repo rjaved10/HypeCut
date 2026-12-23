@@ -1,5 +1,5 @@
 """Recordings on disk. Each is a folder in recordings/ holding one video and,
-optionally, chat.jsonl or chat.txt, transcript.json and recording.json (a title)."""
+optionally, chat.jsonl or chat.txt, captions.srt and recording.json (a title)."""
 import json
 import re
 from pathlib import Path
@@ -27,12 +27,8 @@ class Recording:
                 return chat.parse((self.folder / name).read_text(encoding="utf-8", errors="replace"))
         return [], []
 
-    @property
-    def transcript_path(self):
-        return self.folder / "transcript.json"
-
     def transcript(self):
-        return transcript.load(self.transcript_path)
+        return transcript.load(self.folder)
 
 
 def find(root, name):

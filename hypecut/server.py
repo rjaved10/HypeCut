@@ -6,7 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import chat, export, library, media, moments, transcript
+from . import chat, export, library, media, moments
 from .jobs import Jobs
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -57,31 +57,25 @@ class App:
         r = self.recording(name)
         messages, skipped = r.chat()
         return {"id": r.id, "title": r.title, "duration": r.duration, "messages": messages, "skipped": len(skipped),
-                "hasTranscript": bool(r.transcript()), "canTranscribe": transcript.available()}
+                "hasTranscript": bool(r.transcript())}
 
     def analyse(self, name, data):
         r = self.recording(name)
         clips = data.get("clips", 6)
         if not isinstance(clips, int) or not 1 <= clips <= 50:
             raise Problem(400, "Ask for between 1 and 50 clips.")
-        speech = data.get("transcribe") is True
-        if speech and not transcript.available():
-            raise Problem(400, "Speech to text isn't installed. See the README.")
 
         def work(job):
             duration = r.duration
             job.report(0, "Listening for loud parts")
             levels = media.loudness(r.video, moments.HOP, job.cancel)
             segments = r.transcript()
-            if speech and not segments:
-                segments = transcript.transcribe(r.video, duration, job.report, job.cancel)
-                transcript.save(r.transcript_path, segments)
             job.report(1, "Picking moments")
             messages, _ = r.chat()
             counts = chat.count(messages, duration)
             parts = moments.score(levels, segments, counts, duration)
             picks = moments.pick(parts, segments, messages, duration, moments.Settings(clips=clips))
-            return {"moments": picks, "graph": moments.graph(parts, counts), "hasTranscript": bool(segments)}
+            return {"moments": picks, "graph": moments.graph(parts, counts)}
 
         return self.jobs.add(work).describe()
 
